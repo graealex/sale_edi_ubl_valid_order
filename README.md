@@ -11,8 +11,8 @@ Of 473 quotations and orders checked on 29.12.2026, all 473 broke at least one r
 - **PEPPOL-T01-B21702:** Odoo writes the tax total with its breakdown by rate (`TaxSubtotal`); an order has the amount
   only. The module writes the amount only.
 - **PEPPOL-T01-R004:** Odoo gives a line with a negative amount (a discount line, also one made with the "Discount"
-  button) the quantity -1. The module writes it as a discount on the document (`AllowanceCharge`) and takes it into
-  the totals.
+  button) the quantity -1. The module writes it as a discount on the document (`AllowanceCharge`) with the text of
+  the line as its reason, and takes it into the totals.
 - **PEPPOL-T01-B03701:** A buyer without VAT number or other identifier has no electronic address, which an order must
   have. The PDF of such an order gets no order data.
 - **PEPPOL-T01-B00108:** An order without a line has no order line, which an order must have. Its PDF gets no order

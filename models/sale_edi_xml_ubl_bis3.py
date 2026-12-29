@@ -26,6 +26,12 @@ class SaleEdiXmlUblBis3(models.AbstractModel):
         document_node["cac:AllowanceCharge"] = [
             node for node in document_node["cac:AllowanceCharge"] if not node["_currency"].is_zero(node["cbc:Amount"]["_text"])
         ]
+        # One allowance stands for the discount lines of the order: it carries their text instead of
+        # a general one, so the reader of the data sees the same reason as the reader of the PDF.
+        discounts = [line for line in vals["base_lines"] if self._ubl_is_global_discount_base_line(line)]
+        texts = list(dict.fromkeys(" ".join((line.get("name") or "").split()) for line in discounts))
+        if len(document_node["cac:AllowanceCharge"]) == 1 and all(texts):
+            document_node["cac:AllowanceCharge"][0]["cbc:AllowanceChargeReason"] = {"_text": "; ".join(texts)}
 
     # ---------------------------------------------------------------------------------------------
     # Elements an order does not have (PEPPOL-T01-B07204, PEPPOL-T01-B21702:

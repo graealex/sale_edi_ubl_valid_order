@@ -56,6 +56,7 @@ class TestValidOrder(TransactionCase):
         self.assertEqual(len(allowances), 1)
         self.assertEqual(allowances[0].findtext("cbc:ChargeIndicator", namespaces=NS), "false")
         self.assertEqual(float(allowances[0].findtext("cbc:Amount", namespaces=NS)), 25.0)
+        self.assertEqual(allowances[0].findtext("cbc:AllowanceChargeReason", namespaces=NS), "Rabatt")
         total = "cac:AnticipatedMonetaryTotal/cbc:%s"
         self.assertEqual(self.amount(tree, total % "LineExtensionAmount"), 250.0)
         self.assertEqual(self.amount(tree, total % "AllowanceTotalAmount"), 25.0)
